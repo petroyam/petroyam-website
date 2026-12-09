@@ -146,13 +146,17 @@ function renderPetroyamProducts(){
   if(pBox) pBox.innerHTML=PETROYAM_PRODUCTS.petrol.map(cardHTML).join("");
   if(dBox) dBox.innerHTML=PETROYAM_PRODUCTS.diesel.map(cardHTML).join("");
 }
+
 function cardHTML(p){
+  const lang = localStorage.getItem("petroyamLanguage") || "ar";
+  const btnText = lang === "ar" ? "عرض المواصفات →" : "View Specifications →";
   return `<article class="product-card" onclick="openProduct('${p.id}')">
     ${p.soon?'<div class="soon-badge">SOON</div>':''}
     <div class="product-image"><img src="${p.img}" alt="${p.name}"></div>
-    <div class="product-info"><div class="product-name">${p.name}</div><div class="product-grade">${p.grade}</div><div class="product-api">${p.api}</div><span class="product-size">${p.size}</span><div class="product-link">عرض المواصفات →</div></div>
+    <div class="product-info"><div class="product-name">${p.name}</div><div class="product-grade">${p.grade}</div><div class="product-api">${p.api}</div><span class="product-size">${p.size}</span><div class="product-link">${btnText}</div></div>
   </article>`;
 }
+
 function openProduct(id){
   const all=[...PETROYAM_PRODUCTS.petrol,...PETROYAM_PRODUCTS.diesel];
   const p=all.find(x=>x.id===id); if(!p) return;
@@ -161,7 +165,6 @@ function openProduct(id){
   const mi=document.getElementById("modalImage");
   mi.style.backgroundImage='url("'+p.img+'")';
   mi.style.backgroundRepeat="no-repeat"; mi.style.backgroundSize="contain"; mi.style.backgroundPosition="center";
-  // الجدول يطلع دائما، والـ SOON يطلع فوق الجدول فقط
   const soonBar=document.getElementById("soonBar");
   if(soonBar) soonBar.style.display=p.soon?"block":"none";
   const specArea=document.getElementById("specArea");
@@ -171,4 +174,5 @@ function openProduct(id){
   document.getElementById("productModal").classList.add("active");
   document.body.style.overflow="hidden";
 }
+
 document.addEventListener("DOMContentLoaded",renderPetroyamProducts);
