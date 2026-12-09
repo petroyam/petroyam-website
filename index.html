@@ -25,11 +25,8 @@ header{position:fixed;top:0;left:0;width:100%;z-index:1000;background:rgba(7,19,
 .nav-links a:hover{color:var(--gold-light)}
 .language-button{border:1px solid rgba(255,255,255,.35);background:transparent;color:#fff;padding:8px 13px;border-radius:5px;font-weight:bold;cursor:pointer}
 .language-button:hover{background:var(--gold);border-color:var(--gold);color:var(--navy)}
-
-/* === ملزوقات - ماكو فراغ === */
 .brand-intro{width:100%;margin-top:82px;padding:0 !important;margin-bottom:0;background:#071321;display:flex;justify-content:center;overflow:hidden;line-height:0}
 .brand-intro-logo{display:block;width:100%;height:auto;object-fit:contain;margin:0;padding:0}
-
 .hero{min-height:760px;position:relative;overflow:hidden;display:flex;align-items:center;margin-top:0 !important;padding-top:0;background-color:#071321;background-image:url("products.jpg");background-repeat:no-repeat;background-size:contain;background-position:center}
 .hero:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(5,13,23,.84) 0%,rgba(5,13,23,.58) 30%,rgba(5,13,23,.20) 65%,rgba(5,13,23,.08) 100%);pointer-events:none}
 .hero:after{content:"";position:absolute;width:620px;height:620px;right:-260px;top:-170px;border-radius:50%;border:1px solid rgba(217,169,40,.10);box-shadow:0 0 0 80px rgba(217,169,40,.018),0 0 0 160px rgba(217,169,40,.012);pointer-events:none}
@@ -68,8 +65,6 @@ section{padding:100px 0}
 .products .section-heading{position:relative;z-index:3}
 .products .section-heading h2{text-shadow:0 2px 12px rgba(255,255,255,.65)}
 .products .section-heading p{color:#394b59;font-weight:500}
-
-/* === بدون سحب - Grid مثل قبل === */
 .products-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;position:relative;z-index:3}
 .product-card{background:rgba(255,255,255,.97);border:1px solid rgba(227,231,235,.95);border-radius:10px;overflow:hidden;transition:.3s;cursor:pointer;box-shadow:0 10px 30px rgba(7,19,33,.12);position:relative;width:100%;min-width:0;max-width:none}
 .product-card:hover{transform:translateY(-8px);box-shadow:0 25px 55px rgba(7,19,33,.22)}
@@ -144,14 +139,17 @@ html[dir="ltr"] .modal-close{left:auto;right:16px}
 <main>
 <section class="brand-intro"><img src="petroyam-logo.jpg" alt="PetroYAM Logo" class="brand-intro-logo"></section>
 <section class="hero" id="home"><div class="container hero-content"><div class="hero-kicker">PERFORMANCE · PROTECTION · CONFIDENCE</div><div class="hero-subtitle" data-i18n="heroTitle">زيوت مصممة للأداء. ثقة تدوم.</div><p class="hero-text" data-i18n="heroText">حلول متطورة لزيوت محركات السيارات، تجمع بين الأداء الموثوق والهوية الحديثة والتقنية الألمانية.</p><div class="hero-actions"><a href="#products" class="btn btn-primary" data-i18n="heroButton">استكشف منتجاتنا</a><a href="#about" class="btn btn-outline" data-i18n="heroAbout">اكتشف PetroYAM</a></div></div></section>
-<div class="origin"><div class="container origin-content"><div class="origin-mark">◆</div><strong data-i18n="madeIn">صنع بفخر في الإمارات العربية المتحدة</strong><span>·</span><span>Proudly Made in the United Arab Emirates</span></div></div>
+
+<!-- شريط صنع بفخر - جملة وحدة فقط، تتحول وحدها -->
+<div class="origin"><div class="container origin-content"><div class="origin-mark">◆</div><strong data-i18n="madeIn">صنع بفخر في الإمارات العربية المتحدة</strong></div></div>
+
 <section class="about" id="about"><div class="container about-grid"><div class="about-copy"><div class="section-label" data-i18n="aboutLabel">ABOUT PETROYAM</div><h2 data-i18n="aboutTitle">تقنية ألمانية. هوية إماراتية.</h2><p data-i18n="aboutText1">PetroYAM هي علامة متخصصة في زيوت محركات السيارات، تأسست برؤية واضحة لتقديم منتجات تجمع بين الجودة والأداء والاعتمادية.</p><p data-i18n="aboutText2">نركز على تطوير مجموعة من زيوت المحركات بمواصفات واضحة ومعلومات فنية دقيقة تساعد العميل على اختيار المنتج المناسب لاحتياجاته.</p></div><div class="about-panel"><div class="about-panel-content"><strong>PETROYAM<br>PERFORMANCE</strong><span>ENGINEERED FOR CONFIDENCE</span></div></div></div></section>
 
 <!-- بنزين - Grid بدون سحب -->
 <section class="products" id="products"><div class="container"><div class="section-heading"><div class="section-label">PETROYAM PRODUCTS</div><h2 data-i18n="productsTitle">منتجات البنزين</h2><p data-i18n="productsIntro">مجموعة زيوت محركات البنزين بمواصفات فنية واضحة.</p></div><div class="products-grid" id="petrol-list"></div></div></section>
 
-<!-- ديزل - Grid بدون سحب -->
-<section class="products" id="diesel" style="padding-top:0"><div class="container"><div class="section-heading"><div class="section-label">DIESEL RANGE</div><h2>منتجات الديزل</h2><p>دبات 6 لتر ودرامات 25 لتر.</p></div><div class="products-grid" id="diesel-list"></div></div></section>
+<!-- ديزل - Grid بدون سحب - مربوط بالترجمة -->
+<section class="products" id="diesel" style="padding-top:0"><div class="container"><div class="section-heading"><div class="section-label">DIESEL RANGE</div><h2 data-i18n="dieselTitle">منتجات الديزل</h2><p data-i18n="dieselIntro">مجموعة زيوت محركات الديزل بمواصفات فنية واضحة.</p></div><div class="products-grid" id="diesel-list"></div></div></section>
 
 <section class="inside-petroyam"><div class="container"><div class="inside-heading"><div class="section-label">INSIDE PETROYAM</div></div><div class="production-video-wrap"><div class="production-video-frame"><video class="production-video" controls preload="metadata" playsinline poster="./petroyam-video-poster.png"><source src="./petroyam-production.mp4" type="video/mp4"></video></div></div></div></section>
 <section class="quality" id="quality"><div class="container"><div class="section-heading"><div class="section-label">OUR APPROACH</div><h2>ما تمثله PetroYAM</h2><p>الجودة والأداء والوضوح في كل منتج.</p></div><div class="quality-grid"><div class="quality-card"><h3>الجودة</h3><p>اهتمام بالتفاصيل والمواصفات الفنية التي تصنع منتجاً موثوقاً.</p></div><div class="quality-card"><h3>الأداء</h3><p>منتجات مصممة لتوفير أداء موثوق وحماية مناسبة.</p></div><div class="quality-card"><h3>الثقة</h3><p>معلومات فنية واضحة تساعد العملاء على الاختيار.</p></div></div></div></section>
@@ -163,7 +161,7 @@ html[dir="ltr"] .modal-close{left:auto;right:16px}
 
 <script src="products.js"></script>
 <script>
-const translations={ar:{navAbout:"من نحن",navProducts:"منتجاتنا",navQuality:"الجودة",navContact:"تواصل معنا",heroTitle:"زيوت مصممة للأداء. ثقة تدوم.",heroText:"حلول متطورة لزيوت محركات السيارات، تجمع بين الأداء الموثوق والهوية الحديثة والتقنية الألمانية.",heroButton:"استكشف منتجاتنا",heroAbout:"اكتشف PetroYAM",madeIn:"صنع بفخر في الإمارات العربية المتحدة",aboutLabel:"ABOUT PETROYAM",aboutTitle:"تقنية ألمانية. هوية إماراتية.",aboutText1:"PetroYAM هي علامة متخصصة في زيوت محركات السيارات.",aboutText2:"نركز على تطوير مجموعة من زيوت المحركات بمواصفات واضحة.",productsTitle:"منتجات البنزين",productsIntro:"مجموعة زيوت محركات البنزين بمواصفات فنية واضحة."},en:{navAbout:"About Us",navProducts:"Products",navQuality:"Quality",navContact:"Contact",heroTitle:"Engineered for Performance. Built for Confidence.",heroText:"Advanced automotive engine lubricants combining dependable performance, modern identity and German Technology.",heroButton:"Explore Products",heroAbout:"Discover PetroYAM",madeIn:"Proudly Made in the United Arab Emirates",aboutLabel:"ABOUT PETROYAM",aboutTitle:"German Technology. UAE Identity.",aboutText1:"PetroYAM is an automotive engine lubricant brand.",aboutText2:"We focus on a growing range of engine oils.",productsTitle:"Petrol Products",productsIntro:"A range of petrol engine oils with clear technical specifications."}};
+const translations={ar:{navAbout:"من نحن",navProducts:"منتجاتنا",navQuality:"الجودة",navContact:"تواصل معنا",heroTitle:"زيوت مصممة للأداء. ثقة تدوم.",heroText:"حلول متطورة لزيوت محركات السيارات، تجمع بين الأداء الموثوق والهوية الحديثة والتقنية الألمانية.",heroButton:"استكشف منتجاتنا",heroAbout:"اكتشف PetroYAM",madeIn:"صنع بفخر في الإمارات العربية المتحدة",aboutLabel:"ABOUT PETROYAM",aboutTitle:"تقنية ألمانية. هوية إماراتية.",aboutText1:"PetroYAM هي علامة متخصصة في زيوت محركات السيارات.",aboutText2:"نركز على تطوير مجموعة من زيوت المحركات بمواصفات واضحة.",productsTitle:"منتجات البنزين",productsIntro:"مجموعة زيوت محركات البنزين بمواصفات فنية واضحة.",dieselTitle:"منتجات الديزل",dieselIntro:"مجموعة زيوت محركات الديزل بمواصفات فنية واضحة."},en:{navAbout:"About Us",navProducts:"Products",navQuality:"Quality",navContact:"Contact",heroTitle:"Engineered for Performance. Built for Confidence.",heroText:"Advanced automotive engine lubricants combining dependable performance, modern identity and German Technology.",heroButton:"Explore Products",heroAbout:"Discover PetroYAM",madeIn:"Proudly Made in the United Arab Emirates",aboutLabel:"ABOUT PETROYAM",aboutTitle:"German Technology. UAE Identity.",aboutText1:"PetroYAM is an automotive engine lubricant brand.",aboutText2:"We focus on a growing range of engine oils.",productsTitle:"Petrol Products",productsIntro:"A range of petrol engine oils with clear technical specifications.",dieselTitle:"Diesel Products",dieselIntro:"A range of diesel engine oils with clear technical specifications."}};
 let currentLanguage=localStorage.getItem("petroyamLanguage")||"ar";
 function setLanguage(l){currentLanguage=l;document.documentElement.lang=l;document.documentElement.dir=l==="ar"?"rtl":"ltr";document.querySelectorAll("[data-i18n]").forEach(e=>{const k=e.dataset.i18n; if(translations[l]&&translations[l][k]) e.textContent=translations[l][k];});document.getElementById("languageButton").textContent=l==="ar"?"EN":"AR";localStorage.setItem("petroyamLanguage",l);}
 function toggleLanguage(){setLanguage(currentLanguage==="ar"?"en":"ar");}
